@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Plus, Trash2, ChevronDown, Loader2, Sparkles } from 'lucide-react';
 import { MODELS, PROVIDERS, QualityTier, Model } from '@/src/data/models';
 import { Workload } from '@/src/types/workload';
+import { ResultsSummary } from './ResultsSummary';
 
 const STORAGE_KEY = 'tokentrim_workloads';
 
@@ -32,11 +33,13 @@ const GROUPED_MODELS = getGroupedModels();
 interface WorkloadBuilderProps {
   initialWorkloads?: Workload[];
   onWorkloadsChange?: (workloads: Workload[]) => void;
+  onCalculate?: (workloads: Workload[]) => void;
 }
 
-export const WorkloadBuilder = ({
+const WorkloadBuilder = ({
   initialWorkloads = [],
-  onWorkloadsChange
+  onWorkloadsChange,
+  onCalculate
 }: WorkloadBuilderProps) => {
   const [workloads, setWorkloads] = useState<Workload[]>(() => {
     // Lazy initialization - read from localStorage once on mount
@@ -60,6 +63,7 @@ export const WorkloadBuilder = ({
     }
   });
   const [isCalculating, setIsCalculating] = useState(false);
+  const [showResults, setShowResults] = useState(false);
 
   // Persist to localStorage
   useEffect(() => {
@@ -75,10 +79,12 @@ export const WorkloadBuilder = ({
       id: crypto.randomUUID(),
       isAiInferred: false
     }]);
+    setShowResults(false); // Hide results when adding new workload
   }, []);
 
   const removeWorkload = useCallback((id: string) => {
     setWorkloads(prev => prev.filter(w => w.id !== id));
+    setShowResults(false); // Hide results when removing workload
   }, []);
 
   const updateWorkload = useCallback((id: string, field: keyof Workload, value: unknown) => {
@@ -91,14 +97,16 @@ export const WorkloadBuilder = ({
           }
         : w
     ));
+    setShowResults(false); // Hide results when editing workload
   }, []);
 
   const handleCalculate = useCallback(() => {
     setIsCalculating(true);
-    // In a real app, this would navigate to results or call an API
-    // For now, just simulate
-    setTimeout(() => setIsCalculating(false), 1000);
-  }, []);
+    // Call parent callback to run cost engine
+    onCalculate?.(workloads);
+    setShowResults(true);
+    setTimeout(() => setIsCalculating(false), 500);
+  }, [workloads, onCalculate]);
 
   // Build model options grouped by provider
   const modelOptions = useMemo(() => {
@@ -160,9 +168,13 @@ export const WorkloadBuilder = ({
             <ChevronDown className="h-5 w-5" />
           </button>
           <p className="mt-3 text-sm text-slate-500">
-            Results open in a new tab — no data leaves your browser.
+            Results open in a new tab  no data leaves your browser.
           </p>
         </div>
+
+        {showResults && (
+          <ResultsSummary workloads={workloads} onClose={() => setShowResults(false)} />
+        )}
       </div>
     </section>
   );
@@ -241,7 +253,7 @@ const WorkloadRow = React.memo(function WorkloadRow({
           </select>
           {model && (
             <p id={`model-hint-${workload.id}`} className="mt-1 text-xs text-slate-500">
-              {model.providerName} • {model.qualityTier} • {model.contextWindow.total.toLocaleString()}k ctx
+              {model.providerName} • {model.qualityTier} • {(model.contextWindow.total / 1000).toFixed(0)}k ctx
             </p>
           )}
         </div>
@@ -385,3 +397,5 @@ const WorkloadRow = React.memo(function WorkloadRow({
     </article>
   );
 });
+
+export { WorkloadBuilder };

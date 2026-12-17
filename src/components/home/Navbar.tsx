@@ -9,15 +9,15 @@ export const Navbar = () => {
           <span className="text-xl font-bold tracking-tight text-slate-900">
             TokenTrim
           </span>
-          <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-600">
+          {/* <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-600">
             by Meterline
-          </span>
+          </span> */}
         </div>
 
         <div className="hidden items-center gap-4 sm:flex">
           <div className="flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
             <Shield className="h-3.5 w-3.5" />
-            <span>Deterministic Math • Zero Lock-in</span>
+            {/* <span>Deterministic Math • Zero Lock-in</span> */}
           </div>
         </div>
       </div>

@@ -43,7 +43,7 @@ export const TrustFooter = () => {
             Deterministic <span className="text-indigo-400">Calculation Order</span>
           </h2>
           <p className="mt-3 text-lg text-slate-400 max-w-2xl mx-auto">
-            Every optimization lever is applied sequentially — never double-counted.
+            Every optimization lever is applied sequentially never double-counted.
             The math is transparent, auditable, and runs entirely client-side.
           </p>
         </div>

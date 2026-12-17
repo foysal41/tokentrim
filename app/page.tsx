@@ -25,15 +25,22 @@ export default function HomePage() {
     setWorkloads(newWorkloads);
   }, []);
 
+  const handleCalculate = useCallback((workloadsToCalculate: Workload[]) => {
+    // The WorkloadBuilder will handle showing results internally
+    // This callback is just for any parent-level handling if needed
+    console.log('Calculating optimization for', workloadsToCalculate.length, 'workloads');
+  }, []);
+
   return (
     <>
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <PlainEnglishIntake onWorkloadsGenerated={handleWorkloadsGenerated} />
+        {/* <PlainEnglishIntake onWorkloadsGenerated={handleWorkloadsGenerated} /> */}
         <WorkloadBuilder
           initialWorkloads={workloads}
           onWorkloadsChange={handleWorkloadsChange}
+          onCalculate={handleCalculate}
         />
       </main>
       <TrustFooter />

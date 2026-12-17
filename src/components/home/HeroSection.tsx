@@ -17,7 +17,7 @@ export const HeroSection = () => {
           <p className="text-lg text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
             Describe your AI workloads in plain English or configure parameters manually.
             See exact savings across 6 optimization levers: model downgrade, prompt caching, batch API,
-            smart routing, and Meterline discount — all calculated with deterministic math.
+            smart routing, and Meterline discount all calculated with deterministic math.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
