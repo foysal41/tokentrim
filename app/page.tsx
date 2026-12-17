@@ -36,7 +36,7 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        {/* <PlainEnglishIntake onWorkloadsGenerated={handleWorkloadsGenerated} /> */}
+        <PlainEnglishIntake onWorkloadsGenerated={handleWorkloadsGenerated} />
         <WorkloadBuilder
           initialWorkloads={workloads}
           onWorkloadsChange={handleWorkloadsChange}
